@@ -29,7 +29,8 @@ The program uses inheritance, interfaces, ArrayLists, loops, conditionals, metho
 1. Open Eclipse and create a new Java project.
 2. Copy and paste the five Java files from this repository into the project's src folder, keeping them in the same package.
 3. Open TaskManager.java and select **Run As > Java Application**.
-4. Follow the menu options in the console.
+4. Select what you want to do in the task manager in the console by inputing a number
+5. Next, follow the prompts given in the console in order to work that specific task in the task manager such as inputting the name, course, priority, etc. for a specific assignment or exam. 
 
 Enter dates in YYYY-MM-DD format and priorities as 1 (low), 2 (medium), or 3 (high). Select Save and Exit to save your tasks.
 
