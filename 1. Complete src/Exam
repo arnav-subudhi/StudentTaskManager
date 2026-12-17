@@ -1,1 +1,18 @@
-public class Exam extends Task
+public class Exam extends Task {
+    private String topics;
+
+    public Exam(String name, String course, String dueDate,
+                int priority, String topics) {
+        super(name, course, dueDate, priority);
+        this.topics = checkText(topics, true);
+    }
+    public String getType() {
+        return "Exam";
+    }
+    public String getDetails() {
+        return topics;
+    }
+    public String toString() {
+        return super.toString() + " | Topics: " + topics;
+    }
+}
