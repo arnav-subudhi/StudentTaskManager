@@ -30,6 +30,14 @@ public class TaskManager {
         return tasks.get(index);
     }
 
+    public boolean markTaskCompleted(int taskNumber) { // uses task class markComplete method
+        if (taskNumber < 1 || taskNumber > tasks.size()) { // tasks are numbered starting at 1, but arraylist indexes start at 0
+            return false;
+        }
+        tasks.get(taskNumber - 1).markCompleted();
+        return true;
+    }
+
 
     public void viewTasks() {
         if (tasks.isEmpty()) {
@@ -39,5 +47,17 @@ public class TaskManager {
                 System.out.println((i + 1) + ". " + tasks.get(i));
             }
         }
+    }
+
+    public ArrayList<Task> searchTasks(String keyword) {
+        ArrayList<Task> matches = new ArrayList<Task>();
+        String search = keyword.toLowerCase();
+        for (Task task : tasks) {
+            if (task.getName().toLowerCase().contains(search)
+                    || task.getCourse().toLowerCase().contains(search)) {
+                matches.add(task);
+            }
+        }
+        return matches;
     }
 }
