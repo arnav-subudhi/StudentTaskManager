@@ -91,4 +91,9 @@ public class TaskManager {
             }
         }
     }
+
+    private String prompt(Scanner input, String message) {
+        System.out.print(message);
+        return input.nextLine().trim();
+    }
 }
