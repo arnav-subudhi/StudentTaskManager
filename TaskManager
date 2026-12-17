@@ -5,3 +5,39 @@ import java.time.DateTimeException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Scanner;
+
+public class TaskManager {
+    private ArrayList<Task> tasks;
+    private String fileName;
+
+    public TaskManager(String fileName) {
+        tasks = new ArrayList<Task>();
+        this.fileName = fileName;
+    }
+
+    public void addTask(Task task) {
+        if (task == null) {
+            throw new IllegalArgumentException("Task can't be null");
+        }
+        tasks.add(task);
+    }
+
+    public int getTaskCount() {
+        return tasks.size();
+    }
+
+    public Task getTask(int index) {
+        return tasks.get(index);
+    }
+
+
+    public void viewTasks() {
+        if (tasks.isEmpty()) {
+            System.out.println("No tasks found.");
+        } else {
+            for (int i = 0; i < tasks.size(); i++) {
+                System.out.println((i + 1) + ". " + tasks.get(i));
+            }
+        }
+    }
+}
