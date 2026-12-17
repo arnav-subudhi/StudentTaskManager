@@ -60,4 +60,19 @@ public class TaskManager {
         }
         return matches;
     }
+
+    public int countIncomplete() {  
+        return countIncomplete(0);
+    }
+
+    private int countIncomplete(int index) { // recursion
+        if (index == tasks.size()) {
+            return 0;
+        }
+        int count = 0;
+        if (!tasks.get(index).isCompleted()) {
+            count = 1;
+        }
+        return count + countIncomplete(index + 1);
+    }
 }
