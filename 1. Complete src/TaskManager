@@ -75,4 +75,20 @@ public class TaskManager {
         }
         return count + countIncomplete(index + 1);
     }
+
+        public String toString() {
+        return "Total tasks: " + tasks.size() + " | Completed: "
+                + (tasks.size() - countIncomplete()) + " | Incomplete: "
+                + countIncomplete();
+    }
+
+    private void showList(ArrayList<Task> list) {
+        if (list.isEmpty()) {
+            System.out.println("No tasks found.");
+        } else {
+            for (Task task : list) {
+                System.out.println(task);
+            }
+        }
+    }
 }
