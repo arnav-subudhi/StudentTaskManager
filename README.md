@@ -35,6 +35,9 @@ Enter dates in YYYY-MM-DD format and priorities as 1 (low), 2 (medium), or 3 (hi
 
 ## Challenges and Learning
 
-Two challenges in the initial version were preventing tasks from being duplicated when a file is loaded again and handling blank descriptions when reading saved tasks. These issues demonstrate the importance of testing file input/output and checking different types of input.
+The biggest challenge has currently been just figuring out the complete structure of the full project, speicifically the driver portion.
 
-This project demonstrates how inheritance and an ArrayList of superclass references can be used to manage different types of objects together.
+## AI Use
+
+The assistance of AI tools, specifically ChatGPT was used within this project in order make sure the project proposal lined up with the assignment specifications, contributed to specific method ideas and helped write some of the more confusing code that I haven't worked with much before. Also had heavy impact with formatting and code simplicity. 
+
