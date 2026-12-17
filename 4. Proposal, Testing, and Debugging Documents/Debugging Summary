@@ -1,1 +1,4 @@
-
+Had issues with figuring out the main driver class due to inexperience working with it. This also worked heavily with the task class.
+I had issues with how files got saved and if they were empty or not. This was resolved by ifguring out that I need to have a seperate method similar to a 
+toString method, that way the taskManager could call that instead, use .trim() and extract information that way. Essentially, I needed 2 different methods that did
+the same thing, however one was for the user, and one was for the code. 
