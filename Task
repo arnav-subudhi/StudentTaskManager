@@ -1,0 +1,92 @@
+import java.time.LocalDate; // import used to pull actual time data for due dates 
+
+
+public class Task implements Prioritizable {
+    private String name;
+    private String course;
+    private LocalDate dueDate;
+    private int priority;
+    private boolean completed;
+
+    public Task(String name, String course, String dueDate, int priority) {
+        this.name = checkText(name, false);
+        this.course = checkText(course, false);
+        this.dueDate = LocalDate.parse(dueDate);
+        if (priority < 1 || priority > 3) {
+            throw new IllegalArgumentException("Priority must be 1, 2, or 3.");
+        }
+        this.priority = priority;
+        this.completed = false;
+    }
+
+    public static String checkText(String text, boolean allowEmpty) {
+        if (text == null || text.contains("|") || text.contains("\n")
+                || text.contains("\r")) {
+            throw new IllegalArgumentException("Text cannot contain pipes or line breaks.");
+        }
+        if (!allowEmpty && text.trim().isEmpty()) {
+            throw new IllegalArgumentException("Name and course cannot be empty.");
+        }
+        return text.trim();
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getCourse() {
+        return course;
+    }
+
+    public LocalDate getDueDate() {
+        return dueDate;
+    }
+
+    public int getPriorityScore() {
+        return priority;
+    }
+
+    public boolean isCompleted() {
+        return completed;
+    }
+
+    public void markCompleted() {
+        completed = true;
+    }
+
+    public String getPriorityLabel() {
+        if (priority == 3) {
+            return "High";
+        } else if (priority == 2) {
+            return "Medium";
+        } else {
+            return "Low";
+        }
+    }
+
+    public String getType() {
+        return "Task";
+    }
+
+    public String getDetails() {
+        return "";
+    }
+
+
+    public String toFileLine() {
+        return getType() + "|" + name + "|" + course + "|" + dueDate
+                + "|" + priority + "|" + completed + "|" + getDetails();
+    }
+
+    public String toString() {
+        String status = "";
+        if (completed) {
+            status = "Completed";
+        } else {
+            status = "Incomplete";
+        }
+        return getType() + ": " + name + " (" + course + ")"
+                + " | Due: " + dueDate + " | Priority: " + getPriorityLabel()
+                + " | " + status;
+    }
+}
