@@ -39,5 +39,5 @@ The biggest challenge has currently been just figuring out the complete structur
 
 ## AI Use
 
-The assistance of AI tools, specifically ChatGPT was used within this project in order make sure the project proposal lined up with the assignment specifications, contributed to specific method ideas and helped write some of the more confusing code that I haven't worked with much before. Also had heavy impact with formatting and code simplicity. 
+The assistance of AI tools, specifically ChatGPT was used within this project in order make sure the project proposal lined up with the assignment specifications, contributed to specific method ideas and helped write some of the more confusing code that I haven't worked with much before. Also had heavy impact with formatting, code simplicity, and efficiency of the development of this project. 
 
