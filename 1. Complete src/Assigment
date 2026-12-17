@@ -1,1 +1,16 @@
-
+public class Assignment extends Task {
+    private String description;
+    public Assignment(String name, String course, String dueDate, int priority, String description) { // custom constructor 
+        super(name, course, dueDate, priority);
+        this.description = checkText(description, true); // makes sure its valid from the task class 
+    }
+    public String getType() {
+        return "Assignment";
+    }
+    public String getDetails() {
+        return description;
+    }
+    public String toString() {
+        return super.toString() + " | Description: " + description;
+    }
+}
