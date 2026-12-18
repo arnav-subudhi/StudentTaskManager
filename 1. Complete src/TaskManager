@@ -97,6 +97,23 @@ public class TaskManager {
         return input.nextLine().trim();
     }
 
+    private void readNewTask(Scanner input, boolean isExam) {
+        String name = prompt(input, "Task name: ");
+        String course = prompt(input, "Course: ");
+        String date = prompt(input, "Due date (YYYY-MM-DD): ");
+        int priority = Integer.parseInt(prompt(input, "Priority (1=Low, 2=Medium, 3=High): "));
+        Task task;
+        if (isExam) {
+            String topics = prompt(input, "Study topics (optional): ");
+            task = new Exam(name, course, date, priority, topics);
+        } else {
+            String description = prompt(input, "Description (optional): ");
+            task = new Assignment(name, course, date, priority, description);
+        }
+        addTask(task);
+        System.out.println("Task added!");
+    }
+
     private void showMenu() {
         System.out.println("\n--- Student Task & Assignment Manager ---");
         System.out.println("1. Add assignment");
