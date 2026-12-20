@@ -4,7 +4,7 @@
 
 | Test Case | Input | Expected Output | Actual Result |
 | --- | --- | --- | --- |
-| Add assignment | Homework 1, Math, 2027-01-20, priority 2 | Assignment added successfully | Not yet recorded |
+| Add assignment | Homework 1, Math, 2027-01-20, priority 2 | Assignment added successfully | Assignment added successfully, can also be verified by selecting "view all tasks" |
 | Add exam | Exam 1, Physics, 2027-02-15, priority 3 | Exam added successfully | Not yet recorded |
 | Mark task completed | Select task number 1 | First task marked as completed | Not yet recorded |
 | Search tasks | Search for Math | Displays matching tasks | Not yet recorded |
