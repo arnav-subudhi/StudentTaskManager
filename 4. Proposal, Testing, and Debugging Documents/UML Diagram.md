@@ -53,7 +53,6 @@ classDiagram
         +viewTasks() void
         +markTaskCompleted(int taskNumber) boolean
         +searchTasks(String keyword) ArrayList~Task~
-        +getUpcomingTasks(LocalDate today) ArrayList~Task~
         +countIncomplete() int
         -countIncomplete(int index) int
         +saveTasks() void
