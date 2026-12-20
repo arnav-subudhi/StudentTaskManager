@@ -32,11 +32,15 @@ The program uses inheritance, interfaces, ArrayLists, loops, conditionals, metho
 4. Select what you want to do in the task manager in the console by inputing a number
 5. Next, follow the prompts given in the console in order to work that specific task in the task manager such as inputting the name, course, priority, etc. for a specific assignment or exam. 
 
+## Other Notes
+
 Enter dates in YYYY-MM-DD format and priorities as 1 (low), 2 (medium), or 3 (high). Select Save and Exit to save your tasks.
 
 ## Challenges and Learning
 
-The biggest challenge has currently been just figuring out the complete structure of the full project, speicifically the driver portion.
+  The project implemented various tools, methods, and terminology within Java, with that there were times when it was difficult to implement everything that I have learned. The biggest challenge was keeping track of such a big project, where different methods and variables maybe have relied on each other. More specifically, there were challenges when it came to making sure every type of error/possibility was accounted for.
+  As much as it is difficult, it is just as rewarding, being able to not only create a project on my own, but also be able to teach others about it and explain some of my thought process behind it. I hope to continue refining my skills in future classes, and learn new languages, and complex coding techniques. 
+
 
 ## AI Use
 
