@@ -48,4 +48,4 @@ The assistance of AI tools, specifically ChatGPT was used within this project in
 
 ## Demo Video
 
-[Watch the Project Demo Video]([https://www.loom.com/share/YOUR_VIDEO_ID](https://www.loom.com/share/8676cd1306e349018dfc089d5a18811a))
+[Watch the Project Demo Video]((https://www.loom.com/share/8676cd1306e349018dfc089d5a18811a))
