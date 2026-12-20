@@ -1,5 +1,5 @@
 # UML Class Diagram
-# Generated with the use of ChatGPT
+Generated with the use of ChatGPT
 
 The program has four application classes and one custom interface. Assignment and Exam each extend Task; Task implements Prioritizable. TaskManager stores an ArrayList of Task references.
 
