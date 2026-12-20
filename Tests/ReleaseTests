@@ -1,0 +1,67 @@
+package tests;
+
+import programs.*;
+import static org.junit.Assert.*;
+
+import java.io.File;
+import java.io.IOException;
+
+import org.junit.FixMethodOrder;
+import org.junit.Test;
+import org.junit.runners.MethodSorters;
+
+@FixMethodOrder(MethodSorters.NAME_ASCENDING)
+public class ReleaseTests {
+
+    @Test
+    public void rel1InvalidTaskNumber() {
+        TaskManager manager = new TaskManager("test.txt");
+        manager.addTask(new Assignment(
+                "Homework 1", "Math", "2027-01-20", 2, "Chapter 1"));
+
+        assertFalse(manager.markTaskCompleted(-1));
+        assertFalse(manager.getTask(0).isCompleted());
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void rel2InvalidPriority() {
+        new Assignment("Homework 1", "Math", "2027-01-20", 5, "Chapter 1");
+    }
+
+    @Test
+    public void rel3CountIncomplete() {
+        TaskManager manager = new TaskManager("test.txt");
+        manager.addTask(new Assignment("HW1", "Math", "2027-01-20", 2, ""));
+        manager.addTask(new Exam("Exam 1", "Physics", "2027-02-15", 3, ""));
+        manager.addTask(new Assignment("HW2", "Math", "2027-01-25", 1, ""));
+
+        manager.markTaskCompleted(1);
+
+        assertEquals(2, manager.countIncomplete());
+    }
+
+    @Test
+    public void rel4SaveAndLoad() throws IOException {
+        File file = File.createTempFile("task-test", ".txt");
+        try {
+            TaskManager manager = new TaskManager(file.getPath());
+            manager.addTask(new Assignment(
+                    "Homework 1", "Math", "2027-01-20", 2, "Chapter 1"));
+            manager.addTask(new Exam(
+                    "Exam 1", "Physics", "2027-02-15", 3, "Chapter 2"));
+            manager.markTaskCompleted(1);
+            manager.saveTasks();
+
+            TaskManager restored = new TaskManager(file.getPath());
+            restored.loadTasks();
+
+            assertEquals(2, restored.getTaskCount());
+            assertEquals("Homework 1", restored.getTask(0).getName());
+            assertTrue(restored.getTask(0).isCompleted());
+            assertFalse(restored.getTask(1).isCompleted());
+        } finally {
+            file.delete();
+        }
+    }
+}
+
