@@ -6,8 +6,8 @@
 | --- | --- | --- | --- |
 | Add assignment | Homework 1, Math, 2027-01-20, priority 2 | Assignment added successfully | Assignment added successfully, can also be verified by selecting "view all tasks" |
 | Add exam | Exam 1, Physics, 2027-02-15, priority 3 | Exam added successfully | Exam added successfully, can also be verified by selecting "view all tasks" |
-| Mark task completed | Select task number 1 | First task marked as completed | Not yet recorded |
-| Search tasks | Search for Math | Displays matching tasks | Not yet recorded |
+| Mark task completed | Select task number 1 | First task marked as completed | First task marked as completed, can also be verified by selecting "view all tasks" and seeing that task 1 has been assigned "completed"  |
+| Search tasks | Search for Calc 2 | Displays matching tasks | Properly displayed and found assignment from Calc 2 course |
 
 ## Release Tests
 
