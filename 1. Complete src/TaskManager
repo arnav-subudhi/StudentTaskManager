@@ -61,6 +61,7 @@ public class TaskManager {
         return matches;
     }
 
+
     public int countIncomplete() {  
         return countIncomplete(0);
     }
@@ -76,6 +77,52 @@ public class TaskManager {
         return count + countIncomplete(index + 1);
     }
 
+
+    public void saveTasks() throws FileNotFoundException {
+        try (PrintWriter writer = new PrintWriter(fileName)) {
+            for (Task task : tasks) {
+                writer.println(task.toFileLine());
+            }
+        }
+    }
+
+    public void loadTasks() throws FileNotFoundException {
+        File file = new File(fileName);
+        if (!file.exists()) {
+            return; // First time running the program.
+        }
+        ArrayList<Task> loaded = new ArrayList<Task>();
+        try (Scanner reader = new Scanner(file)) {
+            while (reader.hasNextLine()) {
+                String line = reader.nextLine();
+                String[] parts = line.split("\\|", -1);
+                if (parts.length != 7) {
+                    throw new IllegalArgumentException("Invalid task record: " + line);
+                }
+
+                int priority = Integer.parseInt(parts[4]);
+                Task task;
+                if (parts[0].equals("Assignment")) {
+                    task = new Assignment(parts[1], parts[2], parts[3],
+                                          priority, parts[6]);
+                } else if (parts[0].equals("Exam")) {
+                    task = new Exam(parts[1], parts[2], parts[3],
+                                    priority, parts[6]);
+                } else {
+                    throw new IllegalArgumentException("Unknown task type.");
+                }
+                if (parts[5].equals("true")) {
+                    task.markCompleted();
+                } else if (!parts[5].equals("false")) {
+                    throw new IllegalArgumentException("Invalid completion status.");
+                }
+                loaded.add(task);
+            }
+        }
+        tasks = loaded;
+    }
+
+    
         public String toString() {
         return "Total tasks: " + tasks.size() + " | Completed: "
                 + (tasks.size() - countIncomplete()) + " | Incomplete: "
@@ -91,6 +138,8 @@ public class TaskManager {
             }
         }
     }
+
+    
 
     private String prompt(Scanner input, String message) {
         System.out.print(message);
@@ -123,5 +172,84 @@ public class TaskManager {
         System.out.println("5. Search tasks");
         System.out.println("6. View task statistics");
         System.out.println("7. Save and exit");
+    }
+
+
+    public void run(Scanner input) {
+        boolean running = true;
+
+        while (running) {
+            showMenu();
+
+            try {
+                int option = Integer.parseInt(
+                    prompt(input, "Enter choice: ")
+                );
+
+                if (option == 1) {
+                    readNewTask(input, false);
+
+                } else if (option == 2) {
+                    readNewTask(input, true);
+
+                } else if (option == 3) {
+                    viewTasks();
+
+                } else if (option == 4) {
+                    viewTasks();
+
+                    if (getTaskCount() > 0) {
+                        int number = Integer.parseInt(
+                            prompt(input, "Task number: ")
+                        );
+
+                        if (markTaskCompleted(number)) {
+                            System.out.println("Task marked completed!");
+                        } else {
+                            System.out.println("Invalid task number.");
+                        }
+                    }
+
+                } else if (option == 5) {
+                    showList(searchTasks(
+                        prompt(input, "Enter name or course: ")
+                    ));
+
+                } else if (option == 6) {
+                    System.out.println(this);
+
+                } else if (option == 7) {
+                    saveTasks();
+                    System.out.println("Tasks saved. Goodbye!");
+                    running = false;
+
+                } else {
+                    System.out.println("Invalid menu choice.");
+                }
+
+            } catch (IllegalArgumentException | DateTimeException e) {
+                System.out.println("Invalid input: " + e.getMessage());
+
+            } catch (FileNotFoundException e) {
+                System.out.println("Could not save tasks. Please try again.");
+            }
+        }
+    }
+    
+    
+
+    public static void main(String[] args) {
+        TaskManager manager = new TaskManager("tasks.txt");
+        try {
+            manager.loadTasks();
+        } catch (FileNotFoundException | IllegalArgumentException | DateTimeException e) {
+            System.out.println("Could not load tasks: " + e.getMessage());
+            System.out.println("Check tasks.txt before restarting.");
+            return;
+        }
+
+        try (Scanner input = new Scanner(System.in)) {
+            manager.run(input);
+        }
     }
 }
