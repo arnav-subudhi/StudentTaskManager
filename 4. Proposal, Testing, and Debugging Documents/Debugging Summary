@@ -1,4 +1,7 @@
-Had issues with figuring out the main driver class due to inexperience working with it. This also worked heavily with the task class.
-I had issues with how files got saved and if they were empty or not. This was resolved by ifguring out that I need to have a seperate method similar to a 
+  Had issues with figuring out the main driver class due to inexperience working with it. This also worked heavily with the task class.
+I had issues with how files got saved and if they were empty or not. This was resolved by figuring out that I need to have a seperate method similar to a 
 toString method, that way the taskManager could call that instead, use .trim() and extract information that way. Essentially, I needed 2 different methods that did
 the same thing, however one was for the user, and one was for the code. 
+  There was also inssues with user input, hence the need for an input type of method in order to be more organized and resolve the issue into a single problem 
+rather than multiple different issues. The most notible issue was more of a logical error where if inputs were more than one word, it wouldn't collect all of the 
+information inputted. This was easily resolved after some time however, after realizing I had to use next .nextLine() specifically. 
