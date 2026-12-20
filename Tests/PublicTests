@@ -1,0 +1,60 @@
+package tests;
+
+import programs.*;
+
+import static org.junit.Assert.*;
+import org.junit.Test;
+import org.junit.FixMethodOrder;
+import org.junit.runners.MethodSorters;
+
+@FixMethodOrder(MethodSorters.NAME_ASCENDING)
+public class PublicTests {
+
+    @Test
+    public void pub1AddAssignment() {
+        TaskManager manager = new TaskManager("test.txt");
+        Assignment hw = new Assignment(
+                "Homework 1", "Math", "2027-01-20", 2, "Chapter 1");
+
+        manager.addTask(hw);
+
+        assertEquals(1, manager.getTaskCount());
+        assertEquals(hw, manager.getTask(0));
+    }
+
+    @Test
+    public void pub2AddExam() {
+        TaskManager manager = new TaskManager("test.txt");
+        Exam exam = new Exam(
+                "Exam 1", "Physics", "2027-02-15", 3, "Chapter 2");
+
+        manager.addTask(exam);
+
+        assertEquals(1, manager.getTaskCount());
+        assertEquals(exam, manager.getTask(0));
+    }
+
+    @Test
+    public void pub3MarkCompleted() {
+        TaskManager manager = new TaskManager("test.txt");
+        Assignment hw = new Assignment(
+                "Homework 1", "Math", "2027-01-20", 2, "Chapter 1");
+        manager.addTask(hw);
+
+        assertTrue(manager.markTaskCompleted(1));
+        assertTrue(hw.isCompleted());
+    }
+
+    @Test
+    public void pub4SearchTasks() {
+        TaskManager manager = new TaskManager("test.txt");
+        manager.addTask(new Assignment(
+                "Homework 1", "Math", "2027-01-20", 2, "Chapter 1"));
+        manager.addTask(new Exam(
+                "Exam 1", "Physics", "2027-02-15", 3, "Chapter 2"));
+
+        assertEquals(1, manager.searchTasks("Math").size());
+        assertEquals("Math", manager.searchTasks("Math").get(0).getCourse());
+    }
+}
+
