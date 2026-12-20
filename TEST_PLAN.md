@@ -1,0 +1,19 @@
+# Test Plan
+
+## Public Tests
+
+| Test Case | Input | Expected Output | Actual Result |
+| --- | --- | --- | --- |
+| Add assignment | Homework 1, Math, 2027-01-20, priority 2 | Assignment added successfully | Not yet recorded |
+| Add exam | Exam 1, Physics, 2027-02-15, priority 3 | Exam added successfully | Not yet recorded |
+| Mark task completed | Select task number 1 | First task marked as completed | Not yet recorded |
+| Search tasks | Search for Math | Displays matching tasks | Not yet recorded |
+
+## Release Tests
+
+| Test Case | Input | Expected Output | Actual Result |
+| --- | --- | --- | --- |
+| Invalid task number | Enter -1 when marking a task completed | Invalid task number message | Not yet recorded |
+| Invalid priority | Enter priority 5 when adding a task | Invalid input message | Not yet recorded |
+| Count incomplete tasks | 3 tasks, with 1 completed | 2 incomplete tasks | Not yet recorded |
+| Save and load tasks | Select Save and Exit, then restart the program | Previously saved tasks and completion statuses are restored | Not yet recorded |
