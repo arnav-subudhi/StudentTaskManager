@@ -4,6 +4,10 @@
 
 This is a Java program designed to help students keep track of their assignments and exams. Students can add tasks, enter due dates, assign priority levels, and mark tasks as completed. The idea came from a Canvas extension I use, and I wanted to create a simple, customized version of it.
 
+## Demo Video
+
+[Watch the Project Demo Video](https://www.loom.com/share/8676cd1306e349018dfc089d5a18811a)
+
 ## Features
 
 - Add assignments and exams with a name, course, due date, and priority.
@@ -45,7 +49,3 @@ Enter dates in YYYY-MM-DD format and priorities as 1 (low), 2 (medium), or 3 (hi
 ## AI Use
 
 The assistance of AI tools, specifically ChatGPT was used within this project in order make sure the project proposal lined up with the assignment specifications, contributed to specific method ideas and helped write some of the more confusing code that I haven't worked with much before. Also had heavy impact with formatting, code simplicity, and efficiency of the development of this project. AI had the most significant impact on the taskManger file (the File Input/Output and running areas) to make sure everything ran properly, and a proper interface was able to be created with minimal errors. In addition to the point of making sure eveyrhing ran smoothly, the test code was generated with the use of AI tools. 
-
-## Demo Video
-
-[Watch the Project Demo Video](https://www.loom.com/share/8676cd1306e349018dfc089d5a18811a)
