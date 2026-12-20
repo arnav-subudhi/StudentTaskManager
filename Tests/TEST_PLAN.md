@@ -13,7 +13,7 @@
 
 | Test Case | Input | Expected Output | Actual Result |
 | --- | --- | --- | --- |
-| Invalid task number | Enter -1 when marking a task completed | Invalid task number message | Not yet recorded |
-| Invalid priority | Enter priority 5 when adding a task | Invalid input message | Not yet recorded |
+| Invalid task number | Enter -1 when marking a task completed | Invalid task number message | Invalid task number message |
+| Invalid priority | Enter priority 5 when adding a task | Invalid input message | Invalid input message (Invalid input: Priority must be 1, 2, or 3.) |
 | Count incomplete tasks | 3 tasks, with 1 completed | 2 incomplete tasks | Not yet recorded |
 | Save and load tasks | Select Save and Exit, then restart the program | Previously saved tasks and completion statuses are restored | Not yet recorded |
